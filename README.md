@@ -82,7 +82,7 @@ macOS is not currently supported or tested.
 
 ## Quick start
 
-Pre-built binaries are available on the [Releases](https://github.com/md0-code/fuse-sdl3/releases) page.
+Pre-built binaries are available on the [Releases](https://github.com/md0-code/FuseSDL3/releases) page.
 
 **Linux:** download the `.tar.gz` archive, extract it, and run the `fuse` binary inside:
 

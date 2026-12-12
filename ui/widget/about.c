@@ -34,7 +34,7 @@ int
 widget_about_draw( void *data GCC_UNUSED )
 {
   char buffer[80];
-  static const char display_url[] = "github.com/md0-code/fuse-sdl3";
+  static const char display_url[] = "github.com/md0-code/FuseSDL3";
   int dialog_cols, dialog_left_edge_x, string_width, x;
 
   dialog_cols = 28;
