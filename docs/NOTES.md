@@ -115,22 +115,22 @@ After configuring the build tree, build only the libretro target with:
 Linux:
 
 ```sh
-cmake --build build-linux --target fuse-libretro
+cmake --build build/linux --target fuse-libretro
 ```
 
 Windows PowerShell:
 
 ```powershell
-cmake --build build-win --target fuse-libretro
+cmake --build build/win --target fuse-libretro
 ```
 
 The libretro target stages the runtime asset directories it needs into the same
 build output directory:
 
-- `build-linux/roms`
-- `build-linux/lib`
-- `build-win/roms`
-- `build-win/lib`
+- `build/linux/roms`
+- `build/linux/lib`
+- `build/win/roms`
+- `build/win/lib`
 
 Those staged directories are required because the core resolves ROMs and other
 auxiliary assets relative to the current working directory when hosted by
@@ -145,11 +145,11 @@ dedicated libretro mode in the Linux helper:
 sh ./scripts/build-linux.sh --libretro
 ```
 
-This builds the libretro core in `build-linux-libretro` and produces:
+This builds the libretro core in `build/linux-libretro` and produces:
 
-- `build-linux-libretro/fuse-sdl3_libretro.so`
-- `build-linux-libretro/fuse-sdl3_libretro.info`
-- staged `build-linux-libretro/lib/` and `build-linux-libretro/roms/`
+- `build/linux-libretro/fuse-sdl3_libretro.so`
+- `build/linux-libretro/fuse-sdl3_libretro.info`
+- staged `build/linux-libretro/lib/` and `build/linux-libretro/roms/`
   directories required by the Linux core package
 
 To generate a Linux libretro distribution archive:
@@ -160,7 +160,7 @@ sh ./scripts/build-linux.sh --libretro --package
 
 This writes:
 
-- `build-linux-libretro/fuse-sdl3-Libretro-<version>-linux-<arch>.tar.gz`
+- `build/linux-libretro/fuse-sdl3-Libretro-<version>-linux-<arch>.tar.gz`
 
 The Linux libretro archive contains the core, its `.info` metadata file, and
 the staged `lib/` and `roms/` directories.
@@ -173,12 +173,12 @@ If you want a single-file Windows core build, use the dedicated libretro mode:
 ./scripts/build-win.ps1 -Libretro
 ```
 
-This builds the libretro core in `build-win-libretro-standalone` using the
+This builds the libretro core in `build/win-libretro-standalone` using the
 `x64-windows-static` vcpkg triplet, embeds the Fuse ROM set and bundled UI/lib
 assets into the core itself, and produces:
 
-- `build-win-libretro-standalone/fuse-sdl3_libretro.dll`
-- `build-win-libretro-standalone/fuse-sdl3_libretro.info`
+- `build/win-libretro-standalone/fuse-sdl3_libretro.dll`
+- `build/win-libretro-standalone/fuse-sdl3_libretro.info`
 
 In this standalone mode, the core does not require adjacent `roms/` or `lib/`
 directories, and the resulting DLL imports only Windows system libraries.
@@ -242,7 +242,7 @@ To uninstall, pass `--uninstall` with the same build directory used to install:
 sudo sh ./scripts/build-linux.sh --uninstall
 ```
 
-This removes every file that was recorded in `build-linux/install_manifest.txt`
+This removes every file that was recorded in `build/linux/install_manifest.txt`
 during the install step.
 
 ## Script help

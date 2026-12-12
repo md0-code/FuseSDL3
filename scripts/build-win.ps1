@@ -7,7 +7,7 @@
     Optionally installs or uninstalls via cmake --install.
 
 .PARAMETER BuildDir
-    Build output directory relative to the repo root. Defaults to "build-win".
+    Build output directory relative to the repo root. Defaults to "build/win".
 
 .PARAMETER Triplet
     vcpkg target triplet. Defaults to "x64-windows".
@@ -58,7 +58,7 @@
 
 .EXAMPLE
     .\scripts\build-win.ps1
-    Builds Fuse SDL3 in the default build-win directory.
+    Builds Fuse SDL3 in the default build/win directory.
 
 .EXAMPLE
     .\scripts\build-win.ps1 -Package
@@ -78,7 +78,7 @@
 
 .EXAMPLE
   .\scripts\build-win.ps1 -Libretro
-  Configures and builds a standalone libretro core in build-win-libretro-standalone.
+  Configures and builds a standalone libretro core in build/win-libretro-standalone.
 
 .EXAMPLE
   .\scripts\build-win.ps1 -Libretro -Package
@@ -86,7 +86,7 @@
 #>
 [CmdletBinding()]
 param(
-  [string]$BuildDir = "build-win",
+  [string]$BuildDir = "build/win",
   [string]$Triplet = "x64-windows",
   [string]$VcpkgRoot = "external/vcpkg",
   [string]$BinaryCacheDir,
@@ -110,7 +110,7 @@ $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 
 if ($Libretro) {
   if (-not $PSBoundParameters.ContainsKey('BuildDir')) {
-    $BuildDir = 'build-win-libretro-standalone'
+    $BuildDir = 'build/win-libretro-standalone'
   }
 
   if (-not $PSBoundParameters.ContainsKey('Triplet')) {

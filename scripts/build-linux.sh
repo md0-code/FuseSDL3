@@ -2,7 +2,7 @@
 
 set -eu
 
-build_dir_name="build-linux"
+build_dir_name="build/linux"
 build_package=0
 verify=0
 build_appimage=0
@@ -29,7 +29,7 @@ Options:
   -h, --help             Show this help and exit
 
 Arguments:
-  BUILD_DIR              Build output directory (default: build-linux)
+  BUILD_DIR              Build output directory (default: build/linux)
 
 Environment:
   JOBS                   Number of parallel build jobs (default: nproc)
@@ -66,7 +66,7 @@ EOF
 done
 
 if [ "$build_libretro" -eq 1 ] && [ "$build_dir_overridden" -eq 0 ]; then
-  build_dir_name="build-linux-libretro"
+  build_dir_name="build/linux-libretro"
 fi
 
 root_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
