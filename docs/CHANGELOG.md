@@ -1,5 +1,9 @@
 # Fuse SDL3 Changelog
 
+## 0.2.5 (2026-12-12)
+
+- Repository layout and documentation brought in line: the build scripts write to `build/` by default.
+
 ## 0.2.4 (2026-11-25)
 
 - Release archives are named by system and architecture in lower case (`windows-x64`, `linux-x64`); the Libretro core archives are `fuse-sdl3-Libretro-…`.
